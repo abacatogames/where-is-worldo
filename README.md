@@ -3,10 +3,10 @@
     Where is Wordo?
 </h1>
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.2.0-blue.svg?logo=kotlin)](https://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-blue.svg?logo=kotlin)](https://kotlinlang.org)
 [![Ktor](https://img.shields.io/badge/Ktor-server-blue?logo=ktor)](https://ktor.io/)
 [![Gradle](https://img.shields.io/badge/Gradle-build-02303A?logo=gradle&logoColor=white)](https://gradle.org/)
-[![Java](https://img.shields.io/badge/Java-21-orange)](https://www.oracle.com/java/)
+[![Java](https://img.shields.io/badge/Java-25-orange)](https://aws.amazon.com/corretto/)
 [![License](https://img.shields.io/badge/License-MIT-green)](https://opensource.org/licenses/MIT)
 
 A server-side rendered browser game written entirely in **Kotlin for the JVM**, powered by **Ktor** and **Kotlin HTML /
@@ -49,4 +49,23 @@ docker run -p 8080:8080 where-is-worldo
 
 ---
 
-> ⚠️ Work-in-progress. Open-source for learning and experimentation. Use at your own risk.
+## ⚙️ Configuration
+
+Game state is kept in an encrypted and signed session cookie. The keys and port are read from environment variables:
+
+| Variable          | Description                                          | Default                          |
+|-------------------|------------------------------------------------------|----------------------------------|
+| `APP_ENCRYPT_KEY` | Hex-encoded AES key used to encrypt the session      | Development key, not for production |
+| `APP_SIGN_KEY`    | Hex-encoded HMAC key used to sign the session        | Development key, not for production |
+| `PORT`            | HTTP port                                            | `8080`                           |
+
+Generate keys and run with them:
+
+```bash
+docker run -p 8080:8080 \
+  -e APP_ENCRYPT_KEY=$(openssl rand -hex 16) \
+  -e APP_SIGN_KEY=$(openssl rand -hex 32) \
+  where-is-worldo
+```
+
+Keep the keys stable across restarts, otherwise existing player sessions become unreadable and are reset.
