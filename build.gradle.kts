@@ -25,6 +25,7 @@ dependencies {
     implementation("io.ktor:ktor-server-caching-headers")
     implementation("io.ktor:ktor-server-di")
     implementation("net.sf.geographiclib:GeographicLib-Java:2.1")
+    runtimeOnly("org.slf4j:slf4j-simple:2.0.20")
 }
 
 tasks.test {
@@ -40,4 +41,6 @@ application {
 
 tasks.named<JavaExec>("run") {
     standardInput = System.`in`
+    environment("APP_ENCRYPT_KEY", System.getenv("APP_ENCRYPT_KEY") ?: "00112233445566778899aabbccddeeff")
+    environment("APP_SIGN_KEY", System.getenv("APP_SIGN_KEY") ?: "6819b57a326945c1968f45236589")
 }

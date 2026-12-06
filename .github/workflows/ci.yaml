@@ -34,7 +34,11 @@ jobs:
         run: docker build -t app-test .
 
       - name: Run Docker image
-        run: docker run -d -p 8080:8080 app-test
+        run: |
+          docker run -d -p 8080:8080 \
+            -e APP_ENCRYPT_KEY=$(openssl rand -hex 16) \
+            -e APP_SIGN_KEY=$(openssl rand -hex 32) \
+            app-test
 
       - name: Call endpoint
         run: |
