@@ -71,6 +71,7 @@ fun interface WebView : (Game) -> String {
                                 gameInfo(game)
                                 guessForm(game.state)
                                 gameBoard(game.validGuesses, !game.lastGuessWasInvalid)
+                                gameResult(game.state)
                                 howToPlay()
                                 footer { p { +"© 2026 Abacato Games" } }
                             }
@@ -123,12 +124,10 @@ fun interface WebView : (Game) -> String {
                     when (game.state) {
                         GameState.WON -> {
                             h2("won") { +"Congratulations, you found Wordo!" }
-                            div("form-slot banner banner-won") { +"YOU WON!" }
                         }
 
                         GameState.LOST -> {
                             h2("lost") { +"You’re out of attempts for today — better luck tomorrow!" }
-                            div("form-slot banner banner-lost") { +"GAME OVER" }
                         }
 
                         GameState.NEW -> {
@@ -144,6 +143,13 @@ fun interface WebView : (Game) -> String {
                         }
                     }
                 }
+
+                private fun FlowContent.gameResult(gameState: GameState) =
+                    when (gameState) {
+                        GameState.WON -> div("banner banner-won") { +"YOU WON!" }
+                        GameState.LOST -> div("banner banner-lost") { +"GAME OVER" }
+                        else -> {}
+                    }
 
                 private fun FlowContent.distanceHint(guess: WordGuess) {
                     div("tile hint") {

@@ -25,10 +25,8 @@ import kotlinx.css.animationFillMode
 import kotlinx.css.animationName
 import kotlinx.css.animationTimingFunction
 import kotlinx.css.backgroundColor
-import kotlinx.css.backgroundImage
 import kotlinx.css.border
-import kotlinx.css.borderRadius
-import kotlinx.css.boxShadow
+import kotlinx.css.borderWidth
 import kotlinx.css.boxSizing
 import kotlinx.css.caretColor
 import kotlinx.css.color
@@ -61,13 +59,10 @@ import kotlinx.css.opacity
 import kotlinx.css.padding
 import kotlinx.css.paddingBottom
 import kotlinx.css.pct
-import kotlinx.css.properties.BoxShadow
 import kotlinx.css.properties.FillMode
 import kotlinx.css.properties.LineHeight
 import kotlinx.css.properties.Timing
 import kotlinx.css.properties.Transforms
-import kotlinx.css.properties.deg
-import kotlinx.css.properties.linearGradient
 import kotlinx.css.properties.s
 import kotlinx.css.properties.translateX
 import kotlinx.css.properties.translateY
@@ -81,14 +76,16 @@ import kotlinx.css.vw
 import kotlinx.css.width
 
 private val space4px = 4.px
+private val space6px = 6.px
 private val space8px = 8.px
 private val space12px = 12.px
 private val space16px = 16.px
 private val space24px = 24.px
 private val space32px = 32.px
-private val radiusSmall = 6.px
-private val radiusMedium = 8.px
-private val radiusLarge = 12.px
+private val outline = Border(3.px, BorderStyle.solid, Color.blackBean)
+private val hardShadow = "0 4px 0 #3d0c02"
+private val mobileTileHeight = LinearDimension("clamp(38px, calc(9vw + 4px), 50px)")
+private val mobileTinyTileHeight = LinearDimension("clamp(24px, 7.5vw, 30px)")
 private val tinyTileHeight = LinearDimension("clamp(30px, 2.8vw, 40px)")
 private const val fontStack = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
 
@@ -107,6 +104,8 @@ val styles = CssBuilder().apply {
 private fun CssBuilder.base() {
     root {
         backgroundColor = Color.bgBrown
+        put("background-image", "repeating-conic-gradient(${Color.bgBrown} 0 25%, ${Color.bgBrownDark} 0 50%)")
+        put("background-size", "8px 8px")
         margin = Margin(0.px)
         padding = Padding(0.px)
     }
@@ -145,9 +144,10 @@ private fun CssBuilder.headerStyles() {
         padding = Padding(space8px)
     }
     rule(".mascot") {
-        height = LinearDimension("calc(3 * $tinyTileHeight + 0.9vw)")
+        height = LinearDimension("calc(3 * $tinyTileHeight + 2 * $space8px + 0.3vw)")
         width = LinearDimension.auto
-        put("filter", "drop-shadow(0 3px 6px ${Color.blackBean})")
+        put("filter", "drop-shadow($hardShadow)")
+        put("image-rendering", "pixelated")
     }
 }
 
@@ -195,10 +195,10 @@ private fun CssBuilder.formStyles() {
         fontWeight = FontWeight.bold
         fontSize = 20.px
         letterSpacing = space8px
-        borderRadius = radiusMedium
         width = 100.pct
         maxWidth = 420.px
-        border = Border(2.px, BorderStyle.solid, Color.cafeNoir)
+        border = outline
+        put("box-shadow", hardShadow)
         backgroundColor = Color.cafeNoir
         color = Color("#d7dadc")
         caretColor = Color.indianYellow
@@ -219,13 +219,13 @@ private fun CssBuilder.boardStyles() {
     rule(".board") {
         display = Display.flex
         flexDirection = FlexDirection.column
-        gap = 0.3.vw
+        gap = space8px
         width = 100.pct
         maxWidth = 1280.px
     }
     rule(".row") {
         display = Display.flex
-        gap = 0.3.vw
+        gap = space6px
         width = 100.pct
         justifyContent = JustifyContent.center
         alignItems = Align.center
@@ -244,17 +244,12 @@ private fun CssBuilder.boardStyles() {
         height = clamp(60.px, 4.8.vw, 70.px)
         fontWeight = FontWeight.bold
         fontSize = clamp(13.px, 2.3.vw, 23.px)
-        borderRadius = clamp(radiusSmall, 0.5.vw, radiusMedium)
+        boxSizing = BoxSizing.borderBox
+        border = outline
         backgroundColor = Color.cafeNoir
         color = Color.white
         textTransform = TextTransform.uppercase
-
-        boxShadow += BoxShadow(
-            offsetX = 0.px,
-            offsetY = 3.px,
-            blurRadius = 6.px,
-            color = Color.blackBean
-        )
+        put("box-shadow", hardShadow)
     }
     rule(".tile.slide") {
         animationName = "slide-in"
@@ -269,30 +264,21 @@ private fun CssBuilder.boardStyles() {
     }
     rule(".tile.hint") {
         backgroundColor = Color.indianYellow
+        color = Color.blackBean
         fontSize = clamp(12.px, 2.2.vw, 14.px)
         lineHeight = LineHeight("1.15")
-        backgroundImage = linearGradient(0.deg) {
-            colorStop(Color("#ffd399"), 0.pct)
-            colorStop(Color.transparent, 10.pct)
-        }
     }
     rule(".tile.correct") {
         backgroundColor = Color.correctGuess
-        backgroundImage = linearGradient(0.deg) {
-            colorStop(Color("#8cbf88"), 0.pct)
-            colorStop(Color.transparent, 10.pct)
-        }
     }
     rule(".tile.absent") {
         backgroundColor = Color.cafeNoir
-        backgroundImage = linearGradient(0.deg) {
-            colorStop(Color("#735c45"), 0.pct)
-            colorStop(Color.transparent, 10.pct)
-        }
     }
     rule(".tile.tiny") {
         width = clamp(28.px, 2.vw, 38.px)
         height = tinyTileHeight
+        borderWidth = 2.px
+        put("box-shadow", "0 3px 0 ${Color.blackBean}")
     }
 }
 
@@ -331,9 +317,10 @@ private fun CssBuilder.motion() {
         display = Display.inlineFlex
         alignItems = Align.center
         justifyContent = JustifyContent.center
-        margin = Margin(0.px, LinearDimension.auto, space24px)
+        margin = Margin(space32px, LinearDimension.auto, 0.px)
         padding = Padding(space12px, space32px)
-        borderRadius = 999.px
+        border = outline
+        put("box-shadow", hardShadow)
         color = Color.white
         fontWeight = FontWeight.bold
         fontSize = 20.px
@@ -354,7 +341,7 @@ private fun CssBuilder.motion() {
 private fun CssBuilder.detailsStyles() {
     rule("details") {
         backgroundColor = Color("rgba(61, 12, 2, 0.06)")
-        borderRadius = radiusLarge
+        border = outline
         padding = Padding(space8px, space16px)
         maxWidth = 48.rem
         width = 100.pct
@@ -368,7 +355,6 @@ private fun CssBuilder.detailsStyles() {
     rule("summary:focus-visible") {
         put("outline", "3px solid #e3a857")
         put("outline-offset", "2px")
-        borderRadius = radiusMedium
     }
     rule(".details") {
         padding = Padding(space12px)
@@ -404,7 +390,6 @@ private fun CssBuilder.responsive() {
             flexWrap = FlexWrap.wrap
             gap = space4px
             padding = Padding(space4px)
-            borderRadius = radiusMedium
             backgroundColor = Color("rgba(61, 12, 2, 0.08)")
         }
         rule(".tile") {
@@ -416,6 +401,7 @@ private fun CssBuilder.responsive() {
         rule(".site-header .row") {
             backgroundColor = Color.transparent
             padding = Padding(0.px)
+            flexWrap = FlexWrap.nowrap
         }
         rule(".mascot") {
             height = LinearDimension("calc(3 * $tinyTileHeight + 2 * $space12px)")
@@ -427,12 +413,23 @@ private fun CssBuilder.responsive() {
         }
         rule(".tile") {
             width = clamp(32.px, 8.5.vw, 44.px)
-            height = clamp(34.px, 9.vw, 46.px)
+            height = mobileTileHeight
             fontSize = clamp(12.px, 4.vw, 16.px)
+            borderWidth = 2.px
+        }
+        rule(".tile.tiny") {
+            width = clamp(22.px, 6.5.vw, 28.px)
+            height = mobileTinyTileHeight
+        }
+        rule(".site-header .board") {
+            gap = space6px
+        }
+        rule(".mascot") {
+            height = LinearDimension("calc(3 * $mobileTinyTileHeight + 2 * $space6px)")
         }
         rule(".tile.hint") {
             width = clamp(32.px, 8.5.vw, 44.px)
-            height = clamp(34.px, 9.vw, 46.px)
+            height = mobileTileHeight
             fontSize = 9.px
             lineHeight = LineHeight("1.1")
         }
@@ -478,3 +475,6 @@ private val Color.Companion.lossBrick: Color
 
 private val Color.Companion.mutedTan: Color
     get() = Color("#a88a63")
+
+private val Color.Companion.bgBrownDark: Color
+    get() = Color("#b98f5f")
