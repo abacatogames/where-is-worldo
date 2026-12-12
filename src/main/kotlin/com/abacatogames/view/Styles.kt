@@ -89,6 +89,7 @@ private val space32px = 32.px
 private val radiusSmall = 6.px
 private val radiusMedium = 8.px
 private val radiusLarge = 12.px
+private val tinyTileHeight = LinearDimension("clamp(30px, 2.8vw, 40px)")
 private const val fontStack = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
 
 val styles = CssBuilder().apply {
@@ -144,8 +145,9 @@ private fun CssBuilder.headerStyles() {
         padding = Padding(space8px)
     }
     rule(".mascot") {
-        height = clamp(90.px, 14.vw, 170.px)
+        height = LinearDimension("calc(3 * $tinyTileHeight + 0.9vw)")
         width = LinearDimension.auto
+        put("filter", "drop-shadow(0 3px 6px ${Color.blackBean})")
     }
 }
 
@@ -290,7 +292,7 @@ private fun CssBuilder.boardStyles() {
     }
     rule(".tile.tiny") {
         width = clamp(28.px, 2.vw, 38.px)
-        height = clamp(30.px, 2.8.vw, 40.px)
+        height = tinyTileHeight
     }
 }
 
@@ -414,6 +416,9 @@ private fun CssBuilder.responsive() {
         rule(".site-header .row") {
             backgroundColor = Color.transparent
             padding = Padding(0.px)
+        }
+        rule(".mascot") {
+            height = LinearDimension("calc(3 * $tinyTileHeight + 2 * $space12px)")
         }
     }
     media("(max-width: 600px)") {
