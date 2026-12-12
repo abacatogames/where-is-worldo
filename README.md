@@ -1,5 +1,5 @@
 <h1>
-    <img src="src/main/resources/static/wordov3.webp" width="75" style="vertical-align: middle; margin-right: 10px;">
+    <img src="src/main/resources/static/wordo-pixl.webp" width="75" style="vertical-align: middle; margin-right: 10px;">
     Where is Wordo?
 </h1>
 

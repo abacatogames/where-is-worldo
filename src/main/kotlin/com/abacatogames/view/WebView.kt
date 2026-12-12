@@ -56,17 +56,17 @@ fun interface WebView : (Game) -> String {
                             link {
                                 rel = "preload"
                                 htmlAs = LinkAs.image
-                                href = "/wordov3.webp"
+                                href = "/wordo-pixl.webp"
                             }
                         }
                         body {
                             div("container") {
                                 div("site-header") {
-                                    div("wordmark") { whereIsWordo() }
-                                    img(alt = "Wordo, the traveling mascot", src = "/wordov3.webp", classes = "mascot") {
-                                        width = "767"
-                                        height = "566"
+                                    img(alt = "Wordo, the traveling mascot", src = "/wordo-pixl.webp", classes = "mascot") {
+                                        width = "608"
+                                        height = "448"
                                     }
+                                    div("wordmark") { whereIsWordo() }
                                 }
                                 gameInfo(game)
                                 guessForm(game.state)
