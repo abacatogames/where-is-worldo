@@ -58,6 +58,13 @@ fun interface WebView : (Game) -> String {
                                 htmlAs = LinkAs.image
                                 href = "/wordo-pixl.webp"
                             }
+                            link {
+                                rel = "preload"
+                                htmlAs = LinkAs.font
+                                type = "font/woff2"
+                                href = "/fonts/tiny5-duo.woff2"
+                                attributes["crossorigin"] = "anonymous"
+                            }
                         }
                         body {
                             div("container") {

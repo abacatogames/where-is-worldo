@@ -55,8 +55,8 @@ fun Application.module(
     }
     install(CachingHeaders) {
         options { _, content ->
-            content.contentType?.takeIf { it.match(ContentType.Image.Any) }.let {
-                CachingOptions(CacheControl.MaxAge(maxAgeSeconds = 31536000))
+            content.contentType?.takeIf { it.match(ContentType.Image.Any) || it.match(ContentType("font", "*")) }?.let {
+                CachingOptions(CacheControl.MaxAge(maxAgeSeconds = 86400))
             }
         }
     }
