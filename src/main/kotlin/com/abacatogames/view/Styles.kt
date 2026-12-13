@@ -87,7 +87,9 @@ private val hardShadow = "0 4px 0 #3d0c02"
 private val mobileTileHeight = LinearDimension("clamp(38px, calc(9vw + 4px), 50px)")
 private val mobileTinyTileHeight = LinearDimension("clamp(24px, 7.5vw, 30px)")
 private val tinyTileHeight = LinearDimension("clamp(30px, 2.8vw, 40px)")
-private const val fontStack = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+private val tinyTileWidth = LinearDimension("clamp(28px, 2vw, 38px)")
+private val mobileTinyTileWidth = LinearDimension("clamp(22px, 6.5vw, 28px)")
+private const val fontStack = "'Tiny5 Duo', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
 
 val styles = CssBuilder().apply {
     base()
@@ -102,6 +104,12 @@ val styles = CssBuilder().apply {
 }
 
 private fun CssBuilder.base() {
+    rule("@font-face") {
+        fontFamily = "'Tiny5 Duo'"
+        put("src", "url('/fonts/tiny5-duo.woff2') format('woff2')")
+        put("font-weight", "400")
+        put("font-display", "swap")
+    }
     root {
         backgroundColor = Color.bgBrown
         put("background-image", "repeating-conic-gradient(${Color.bgBrown} 0 25%, ${Color.bgBrownDark} 0 50%)")
@@ -119,6 +127,8 @@ private fun CssBuilder.base() {
         flexDirection = FlexDirection.column
         alignItems = Align.center
         fontFamily = fontStack
+        fontSize = 1.25.rem
+        put("font-synthesis", "none")
         margin = Margin(0.px)
         padding = Padding(space32px)
         minHeight = 100.vh
@@ -153,13 +163,13 @@ private fun CssBuilder.headerStyles() {
 
 private fun CssBuilder.typography() {
     h1 {
-        fontSize = clamp(1.8.rem, 5.vw, 2.6.rem)
+        fontSize = clamp(2.25.rem, 6.vw, 3.25.rem)
         fontWeight = FontWeight.bold
         marginBottom = space16px
         color = Color.blackBean
     }
     h2 {
-        fontSize = clamp(1.05.rem, 2.5.vw, 1.35.rem)
+        fontSize = clamp(1.3.rem, 3.1.vw, 1.7.rem)
         lineHeight = LineHeight("1.4")
         fontWeight = FontWeight.bold
         margin = Margin(LinearDimension.auto, LinearDimension.auto, space24px)
@@ -193,7 +203,7 @@ private fun CssBuilder.formStyles() {
         padding = Padding(space12px)
         fontFamily = fontStack
         fontWeight = FontWeight.bold
-        fontSize = 20.px
+        fontSize = 25.px
         letterSpacing = space8px
         width = 100.pct
         maxWidth = 420.px
@@ -243,7 +253,7 @@ private fun CssBuilder.boardStyles() {
         width = clamp(58.px, 4.vw, 68.px)
         height = clamp(60.px, 4.8.vw, 70.px)
         fontWeight = FontWeight.bold
-        fontSize = clamp(13.px, 2.3.vw, 23.px)
+        fontSize = clamp(16.px, 2.9.vw, 29.px)
         boxSizing = BoxSizing.borderBox
         border = outline
         backgroundColor = Color.cafeNoir
@@ -265,7 +275,7 @@ private fun CssBuilder.boardStyles() {
     rule(".tile.hint") {
         backgroundColor = Color.indianYellow
         color = Color.blackBean
-        fontSize = clamp(12.px, 2.2.vw, 14.px)
+        fontSize = 13.px
         lineHeight = LineHeight("1.15")
     }
     rule(".tile.correct") {
@@ -275,10 +285,12 @@ private fun CssBuilder.boardStyles() {
         backgroundColor = Color.cafeNoir
     }
     rule(".tile.tiny") {
-        width = clamp(28.px, 2.vw, 38.px)
+        width = tinyTileWidth
         height = tinyTileHeight
+        fontSize = LinearDimension("calc(0.55 * $tinyTileWidth)")
         borderWidth = 2.px
         put("box-shadow", "0 3px 0 ${Color.blackBean}")
+        put("text-shadow", "2px 2px 0 ${Color.blackBean}")
     }
 }
 
@@ -323,8 +335,9 @@ private fun CssBuilder.motion() {
         put("box-shadow", hardShadow)
         color = Color.white
         fontWeight = FontWeight.bold
-        fontSize = 20.px
+        fontSize = 25.px
         letterSpacing = 2.px
+        put("text-shadow", "3px 3px 0 ${Color.blackBean}")
         animationName = "banner-in"
         animationDuration = 0.5.s
         animationTimingFunction = Timing.easeInOut
@@ -342,6 +355,7 @@ private fun CssBuilder.detailsStyles() {
     rule("details") {
         backgroundColor = Color("rgba(61, 12, 2, 0.06)")
         border = outline
+        put("box-shadow", "inset 0 0 0 3px ${Color.indianYellow}, $hardShadow")
         padding = Padding(space8px, space16px)
         maxWidth = 48.rem
         width = 100.pct
@@ -414,11 +428,12 @@ private fun CssBuilder.responsive() {
         rule(".tile") {
             width = clamp(32.px, 8.5.vw, 44.px)
             height = mobileTileHeight
-            fontSize = clamp(12.px, 4.vw, 16.px)
+            fontSize = clamp(15.px, 5.vw, 20.px)
             borderWidth = 2.px
         }
         rule(".tile.tiny") {
-            width = clamp(22.px, 6.5.vw, 28.px)
+            width = mobileTinyTileWidth
+            fontSize = LinearDimension("calc(0.55 * $mobileTinyTileWidth)")
             height = mobileTinyTileHeight
         }
         rule(".site-header .board") {
@@ -428,17 +443,17 @@ private fun CssBuilder.responsive() {
             height = LinearDimension("calc(3 * $mobileTinyTileHeight + 2 * $space6px)")
         }
         rule(".tile.hint") {
-            width = clamp(32.px, 8.5.vw, 44.px)
+            width = clamp(40.px, 11.vw, 52.px)
             height = mobileTileHeight
             fontSize = 9.px
-            lineHeight = LineHeight("1.1")
+            lineHeight = LineHeight("1")
         }
         rule("form") {
             width = 100.pct
         }
         rule("input[type=text]") {
             letterSpacing = 2.px
-            fontSize = 18.px
+            fontSize = 22.px
             width = 100.pct
         }
         rule(".site-header") {
