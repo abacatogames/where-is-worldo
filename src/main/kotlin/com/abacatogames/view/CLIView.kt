@@ -27,8 +27,8 @@ fun interface CLIView : (Game) -> String {
                             }
                         }
 
-                        GameState.WON -> "Congratulations, you found Wordo!"
-                        GameState.LOST -> "You’re out of attempts for today — better luck tomorrow!"
+                        GameState.WON -> "You found Wordo. Congratulations!"
+                        GameState.LOST -> "You’re out of attempts for today. Better luck tomorrow!"
                     }
 
                 private fun gameBoard(guess: WordGuess?): String? {

@@ -43,11 +43,11 @@ http://localhost:8080
 Build and run the Docker image (the session keys are required, see [Configuration](#️-configuration)):
 
 ```bash
-docker build -t where-is-worldo .
+docker build -t where-is-wordo .
 docker run -p 8080:8080 \
   -e APP_ENCRYPT_KEY=$(openssl rand -hex 16) \
   -e APP_SIGN_KEY=$(openssl rand -hex 32) \
-  where-is-worldo
+  where-is-wordo
 ```
 
 ---
