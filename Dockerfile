@@ -18,5 +18,5 @@ RUN gradle buildFatJar --no-daemon
 FROM amazoncorretto:25.0.5-alpine AS runtime
 EXPOSE 8080
 RUN mkdir /app
-COPY --from=build /home/gradle/src/build/libs/*.jar /app/where-is-worldo.jar
-ENTRYPOINT ["java","-jar","/app/where-is-worldo.jar"]
+COPY --from=build /home/gradle/src/build/libs/*.jar /app/where-is-wordo.jar
+ENTRYPOINT ["java","-jar","/app/where-is-wordo.jar"]
