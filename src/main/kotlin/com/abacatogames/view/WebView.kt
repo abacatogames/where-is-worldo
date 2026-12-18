@@ -175,19 +175,15 @@ fun interface WebView : (Game) -> String {
                 private fun FlowContent.howToPlay() {
                     details {
                         summary("details title") { +"How to play?" }
-                        p("details") {
-                            +"""
-                                Every day Wordo travels to a different country. You have 6 attempts to discover where he is.
-                                If a letter in your guess matches a letter in the correct country (regardless of the position), its tile will be green. If it doesn’t, it will be brown.
-                                Additionally, after each attempt, you will see a hint: a tile showing the distance* and direction** between your guess and the correct country.
-                            """.trimIndent()
-                        }
-                        p("details") { +"In the following example, \"Guyana\" contains two \"A\"s and only one turns green, meaning that the correct country (Greenland) has only one \"A\"." }
+                        p("details") { +"Every day Wordo travels to a different country. You have 6 attempts to discover where he is." }
                         gameBoard(validGuesses = listOf(WordGuess("Guyana", "Greenland")), animationEnabled = false)
                         p("details notes") {
-                            +"* Distances are calculated based on the approx center of both countries."
-                            br
-                            +"** Direction is calculated using a simplified version of the azimuth formula. It might not always be very precise or intuitive, specially on long distances."
+                            +"In this example, \"Guyana\" contains two \"A\"s and only one turns green, meaning that the correct country (Greenland) has only one \"A\". "
+                            +"The yellow tile shows a compass clue: Greenland is about 7510 km to the north-east of Guyana."
+                        }
+                        p("details notes") {
+                            +"Clues are calculated based on the approximate centre of each country. "
+                            +"They might not always be very precise or intuitive, specially on long distances."
                         }
                     }
                 }
