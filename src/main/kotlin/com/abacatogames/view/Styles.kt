@@ -356,33 +356,37 @@ private fun CssBuilder.detailsStyles() {
         backgroundColor = Color("rgba(61, 12, 2, 0.06)")
         border = outline
         put("box-shadow", "inset 0 0 0 3px ${Color.indianYellow}, $hardShadow")
-        padding = Padding(space8px, space16px)
-        maxWidth = 48.rem
+        padding = Padding(space8px, space12px)
+        maxWidth = 40.rem
         width = 100.pct
         margin = Margin(space24px, LinearDimension.auto)
         boxSizing = BoxSizing.borderBox
     }
+    rule("details:not([open])") {
+        width = LinearDimension.fitContent
+        padding = Padding(space4px, space8px)
+    }
     rule("summary") {
         cursor = Cursor.pointer
-        padding = Padding(space12px)
+        padding = Padding(space8px)
     }
     rule("summary:focus-visible") {
         put("outline", "3px solid #e3a857")
         put("outline-offset", "2px")
     }
     rule(".details") {
-        padding = Padding(space12px)
-        fontSize = 1.1.em
+        padding = Padding(space8px)
+        fontSize = 0.9.em
         lineHeight = LineHeight("1.5")
         color = Color.blackBean
         textAlign = TextAlign.left
     }
     rule(".details.notes") {
-        fontSize = 0.9.em
+        fontSize = 0.75.em
         fontStyle = FontStyle.italic
     }
     rule(".details.title") {
-        fontSize = 1.3.em
+        fontSize = 1.05.em
         textAlign = TextAlign.center
     }
 }
