@@ -53,7 +53,7 @@ abstract class GameViewContractTest(val gameView: (Game) -> String) {
 
         game.validateAndAddGuess("GREENLAND")
 
-        assertContains(gameView(game), "Congratulations, you found Wordo!")
+        assertContains(gameView(game), "You found Wordo. Congratulations!")
     }
 
     @Test
@@ -66,7 +66,7 @@ abstract class GameViewContractTest(val gameView: (Game) -> String) {
 
         game.validateAndAddGuess("GUYANA")
 
-        assertContains(gameView(game), "You’re out of attempts for today — better luck tomorrow!")
+        assertContains(gameView(game), "You’re out of attempts for today. Better luck tomorrow!")
     }
 
 }

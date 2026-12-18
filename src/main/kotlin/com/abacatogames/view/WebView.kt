@@ -130,11 +130,11 @@ fun interface WebView : (Game) -> String {
                 private fun FlowContent.gameInfo(game: Game) {
                     when (game.state) {
                         GameState.WON -> {
-                            h2("won") { +"Congratulations, you found Wordo!" }
+                            h2("won") { +"You found Wordo. Congratulations!" }
                         }
 
                         GameState.LOST -> {
-                            h2("lost") { +"You’re out of attempts for today — better luck tomorrow!" }
+                            h2("lost") { +"You’re out of attempts for today. Better luck tomorrow!" }
                         }
 
                         GameState.NEW -> {
